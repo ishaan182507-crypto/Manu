@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Chitransh 💗</title>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+        font-family: 'Georgia', serif;
+        text-align: center;
+        padding: 50px;
+        color: #4a2c2a;
+        overflow: hidden;
+    }
+
+    h1 { font-size: 2.5em; }
+    p { font-size: 1.2em; max-width: 600px; margin: auto; }
+
+    .buttons {
+        margin-top: 40px;
+        position: relative;
+        height: 200px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 30px;
+        margin: 10px;
+        cursor: pointer;
+        transition: transform 0.2s;
+        position: absolute;
+    }
+
+    button:hover { transform: scale(1.1); }
+
+    .yes {
+        background-color: #ff6f91;
+        color: white;
+        left: 40%;
+        top: 60px;
+    }
+
+    .no {
+        background-color: #ff9671;
+        color: white;
+        left: 55%;
+        top: 60px;
+    }
+
+    #message {
+        margin-top: 40px;
+        font-size: 1.3em;
+        font-weight: bold;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    iframe {
+        display: none;
+    }
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<!-- Ishq Wala Love (hidden, plays on first click) -->
+<iframe id="music" src="https://www.youtube.com/embed/6m7Kk1L8qU8?autoplay=1&mute=1&loop=1&playlist=6m7Kk1L8qU8"></iframe>
+
+<h1>Chitransh 💕</h1>
+
+<p>
+Hi baby,  
+<br><br>
+I can’t wait to meet you again and give you sooo many cuddles and loveeee 🤍  
+<br><br>
+So tell me…
+</p>
+
+<h2>Will you be my Valentine? 🌹</h2>
+
+<div class="buttons">
+    <button class="yes" onclick="yesClicked()">YES 💖</button>
+    <button class="no" onmouseover="moveNo()">NO 😤</button>
+</div>
+
+<div id="message"></div>
+
+<script>
+/* YES button */
+function yesClicked() {
+    document.getElementById("message").innerHTML =
+    "Good you said yes otherwise I’ll be kati 🙁<br><br>Love,<br>Teri baby 💗";
+}
+
+/* NO button runs away */
+function moveNo() {
+    const noBtn = document.querySelector('.no');
+    const x = Math.random() * 80;
+    const y = Math.random() * 120;
+    noBtn.style.left = x + "%";
+    noBtn.style.top = y + "px";
+}
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+
+/* Music autoplay fix */
+let played = false;
+function playMusic() {
+    if (!played) {
+        const iframe = document.getElementById("music");
+        iframe.src = iframe.src.replace("mute=1", "mute=0");
+        played = true;
+    }
+}
+</script>
+
+</body>
+</html>
